@@ -20,10 +20,12 @@ final class Rewards {
 
     /**
      * The only items never handed out: air, old pre-1.13 leftovers, and a few that arrive
-     * blank and broken (a written book with no pages, a map of nothing, an empty recipe book).
-     * Everything else is fair game, creative-only items included.
+     * blank and broken (a written book with no pages, a map of nothing, an empty recipe book),
+     * plus barriers, bedrock and command blocks. Everything else is fair game, including
+     * other creative-only items like spawn eggs.
      */
-    static final Set<String> NEVER = Set.of("AIR", "CAVE_AIR", "VOID_AIR", "WRITTEN_BOOK", "FILLED_MAP", "KNOWLEDGE_BOOK");
+    static final Set<String> NEVER = Set.of("AIR", "CAVE_AIR", "VOID_AIR", "WRITTEN_BOOK", "FILLED_MAP", "KNOWLEDGE_BOOK",
+            "BARRIER", "BEDROCK", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK", "COMMAND_BLOCK_MINECART");
     static final List<String> NEVER_PREFIXES = List.of("LEGACY_");
 
     /** Reward groups that come up more often than everything else. */

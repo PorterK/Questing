@@ -59,7 +59,7 @@ Blocks you placed yourself don't count when you break them, so you can't farm a 
 
 ## Rewards
 
-Every finished quest gives one random item from the whole game, plus a little bit of experience. **Creative-only items are included**, so command blocks, spawn eggs, barriers, bedrock and the like can all turn up. Only air and a few items that arrive blank and broken (empty written books and maps) are left out.
+Every finished quest gives one random item from the whole game, plus a little bit of experience. **Creative-only items are included**, so spawn eggs, spawners, the debug stick and the like can all turn up. The only things left out are barriers, bedrock, command blocks, air, and a few items that arrive blank and broken (empty written books and maps).
 
 Some things come up more often than others:
 
@@ -68,7 +68,7 @@ Some things come up more often than others:
 | Food | about 13% |
 | Tools, weapons and armour | about 23% |
 | Resources (diamonds, iron, gold, emeralds, copper, coal, redstone...) | about 17% |
-| Everything else (blocks, decorations, spawn eggs, command blocks...) | about 48% |
+| Everything else (blocks, decorations, spawn eggs...) | about 48% |
 
 You can change these chances under `rewards.chances` in the config, and leave out any items you don't want with `rewards.excluded-items`.
 

@@ -10,8 +10,12 @@ class RewardsTest {
 
     @Test
     void creativeOnlyThingsAreIn() {
-        assertTrue(Rewards.allowed("COMMAND_BLOCK", Set.of()));
-        assertTrue(Rewards.allowed("BARRIER", Set.of()));
+        assertFalse(Rewards.allowed("COMMAND_BLOCK", Set.of()));
+        assertFalse(Rewards.allowed("REPEATING_COMMAND_BLOCK", Set.of()));
+        assertFalse(Rewards.allowed("COMMAND_BLOCK_MINECART", Set.of()));
+        assertFalse(Rewards.allowed("BARRIER", Set.of()));
+        assertFalse(Rewards.allowed("BEDROCK", Set.of()));
+        assertTrue(Rewards.allowed("STRUCTURE_BLOCK", Set.of()));
         assertTrue(Rewards.allowed("CREEPER_SPAWN_EGG", Set.of()));
         assertFalse(Rewards.allowed("AIR", Set.of()));
         assertFalse(Rewards.allowed("FILLED_MAP", Set.of()));

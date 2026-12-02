@@ -61,11 +61,15 @@ final class SelfTest {
     private void checkRewardPool() {
         Rewards rewards = plugin.rewards();
         expect(rewards.size() > 800, "only " + rewards.size() + " rewards");
-        for (String fun : List.of("COMMAND_BLOCK", "BARRIER", "DEBUG_STICK", "PIG_SPAWN_EGG", "SPAWNER")) {
+        for (String fun : List.of("DEBUG_STICK", "PIG_SPAWN_EGG", "SPAWNER", "STRUCTURE_BLOCK")) {
             Material m = Material.getMaterial(fun);
             if (m != null) expect(rewards.contains(m), fun + " should be a possible reward");
         }
-        expect(!rewards.contains(Material.AIR), "air is in the reward pool");
+        for (String never : List.of("AIR", "BARRIER", "BEDROCK", "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK",
+                "REPEATING_COMMAND_BLOCK", "COMMAND_BLOCK_MINECART")) {
+            Material m = Material.getMaterial(never);
+            if (m != null) expect(!rewards.contains(m), never + " should never be a reward");
+        }
         var shares = rewards.shares();
         double favoured = shares.getOrDefault(Rewards.Kind.FOOD, 0.0) + shares.getOrDefault(Rewards.Kind.TOOL, 0.0)
                 + shares.getOrDefault(Rewards.Kind.RESOURCE, 0.0);

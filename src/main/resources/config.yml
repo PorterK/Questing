@@ -17,9 +17,9 @@ rewards:
     tools: 8
     resources: 20
     everything-else: 1
-  # Every item in the game can be a reward, creative-only ones included
-  # (command blocks, spawn eggs, barriers, bedrock...). List any you'd rather
-  # leave out here. Example: [BARRIER, BEDROCK]
+  # Every item in the game can be a reward, creative-only ones like spawn eggs
+  # included. Barriers, bedrock and command blocks are always left out.
+  # List any other items you'd rather leave out here. Example: [SPAWNER, DRAGON_EGG]
   excluded-items: []
 
 # Show the quest list on the side of the screen for everyone until they
