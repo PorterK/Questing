@@ -41,7 +41,7 @@ public final class QuestingPlugin extends JavaPlugin {
     record Settings(int maxAmount, int bonusXp, boolean hudByDefault, boolean progressMessages,
                     boolean countCreative, int announceEvery) {
         static Settings defaults() {
-            return new Settings(6, 5, false, true, false, 25);
+            return new Settings(6, 5, true, true, false, 25);
         }
     }
 
@@ -72,7 +72,7 @@ public final class QuestingPlugin extends JavaPlugin {
         }
 
         Bukkit.getScheduler().runTaskTimer(this, () -> save(true), 20L * 60, 20L * 60);
-        getLogger().info(pool.templates().size() + " kinds of quests, " + rewards.size() + " possible rewards.");
+        getLogger().info(pool.templates().size() + " kinds of quests, " + rewards.size() + " possible rewards " + rewards.shares() + "%");
 
         if (Boolean.getBoolean(SelfTest.PROPERTY)) {
             getLogger().warning("Self-test mode enabled: the server will shut down when the test finishes.");
@@ -92,11 +92,16 @@ public final class QuestingPlugin extends JavaPlugin {
         settings = new Settings(
                 Math.max(1, Math.min(64, c.getInt("rewards.max-amount", 6))),
                 Math.max(0, Math.min(1000, c.getInt("rewards.bonus-xp", 5))),
-                c.getBoolean("show-on-screen-by-default", false),
+                c.getBoolean("show-on-screen-by-default", true),
                 c.getBoolean("progress-messages", true),
                 c.getBoolean("count-in-creative", false),
                 Math.max(0, c.getInt("announce-every", 25)));
-        rewards.rebuild(c.getStringList("rewards.excluded-items"), settings.maxAmount());
+        java.util.Map<Rewards.Kind, Integer> weights = new java.util.EnumMap<>(Rewards.Kind.class);
+        weights.put(Rewards.Kind.FOOD, Math.max(0, c.getInt("rewards.chances.food", 10)));
+        weights.put(Rewards.Kind.TOOL, Math.max(0, c.getInt("rewards.chances.tools", 8)));
+        weights.put(Rewards.Kind.RESOURCE, Math.max(0, c.getInt("rewards.chances.resources", 20)));
+        weights.put(Rewards.Kind.OTHER, Math.max(0, c.getInt("rewards.chances.everything-else", 1)));
+        rewards.rebuild(c.getStringList("rewards.excluded-items"), settings.maxAmount(), weights);
         disabledWorlds.clear();
         for (String world : c.getStringList("disabled-worlds")) disabledWorlds.add(world.toLowerCase(Locale.ROOT));
     }

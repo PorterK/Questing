@@ -53,5 +53,7 @@ class PluginDescriptorTest {
         assertTrue(config.getInt("rewards.max-amount") >= 1);
         assertFalse(config.getBoolean("count-in-creative"));
         assertTrue(config.isList("rewards.excluded-items"));
+        assertTrue(config.getBoolean("show-on-screen-by-default"));
+        assertTrue(config.getInt("rewards.chances.food") > config.getInt("rewards.chances.everything-else"));
     }
 }

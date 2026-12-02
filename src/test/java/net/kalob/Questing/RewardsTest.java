@@ -9,16 +9,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class RewardsTest {
 
     @Test
-    void creativeOnlyThingsAreLeftOut() {
-        assertFalse(Rewards.allowed("COMMAND_BLOCK", Set.of()));
-        assertFalse(Rewards.allowed("BARRIER", Set.of()));
-        assertFalse(Rewards.allowed("CREEPER_SPAWN_EGG", Set.of()));
-        assertFalse(Rewards.allowed("INFESTED_STONE", Set.of()));
+    void creativeOnlyThingsAreIn() {
+        assertTrue(Rewards.allowed("COMMAND_BLOCK", Set.of()));
+        assertTrue(Rewards.allowed("BARRIER", Set.of()));
+        assertTrue(Rewards.allowed("CREEPER_SPAWN_EGG", Set.of()));
+        assertFalse(Rewards.allowed("AIR", Set.of()));
+        assertFalse(Rewards.allowed("FILLED_MAP", Set.of()));
         assertFalse(Rewards.allowed("LEGACY_WOOD", Set.of()));
         assertTrue(Rewards.allowed("PINK_TULIP", Set.of()));
         assertTrue(Rewards.allowed("DIAMOND", Set.of()));
         assertTrue(Rewards.allowed("ELYTRA", Set.of()));
         assertFalse(Rewards.allowed("ELYTRA", Set.of("ELYTRA")), "config exclusions apply");
+    }
+
+    @Test
+    void kinds() {
+        assertEquals(Rewards.Kind.FOOD, Rewards.kind("BREAD", true));
+        assertEquals(Rewards.Kind.TOOL, Rewards.kind("IRON_PICKAXE", false));
+        assertEquals(Rewards.Kind.TOOL, Rewards.kind("DIAMOND_CHESTPLATE", false));
+        assertEquals(Rewards.Kind.TOOL, Rewards.kind("FISHING_ROD", false));
+        assertEquals(Rewards.Kind.RESOURCE, Rewards.kind("DIAMOND", false));
+        assertEquals(Rewards.Kind.RESOURCE, Rewards.kind("IRON_INGOT", false));
+        assertEquals(Rewards.Kind.OTHER, Rewards.kind("PINK_WOOL", false));
+        assertEquals(Rewards.Kind.OTHER, Rewards.kind("COMMAND_BLOCK", false));
     }
 
     @Test

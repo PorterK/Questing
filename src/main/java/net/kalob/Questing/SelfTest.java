@@ -61,10 +61,23 @@ final class SelfTest {
     private void checkRewardPool() {
         Rewards rewards = plugin.rewards();
         expect(rewards.size() > 800, "only " + rewards.size() + " rewards");
-        for (String never : List.of("COMMAND_BLOCK", "BARRIER", "DEBUG_STICK", "BEDROCK", "STRUCTURE_VOID", "AIR", "PIG_SPAWN_EGG")) {
-            Material m = Material.getMaterial(never);
-            if (m != null) expect(!rewards.contains(m), never + " is in the reward pool");
+        for (String fun : List.of("COMMAND_BLOCK", "BARRIER", "DEBUG_STICK", "PIG_SPAWN_EGG", "SPAWNER")) {
+            Material m = Material.getMaterial(fun);
+            if (m != null) expect(rewards.contains(m), fun + " should be a possible reward");
         }
+        expect(!rewards.contains(Material.AIR), "air is in the reward pool");
+        var shares = rewards.shares();
+        double favoured = shares.getOrDefault(Rewards.Kind.FOOD, 0.0) + shares.getOrDefault(Rewards.Kind.TOOL, 0.0)
+                + shares.getOrDefault(Rewards.Kind.RESOURCE, 0.0);
+        expect(favoured > 30 && favoured < 70, "food/tools/resources share looks off: " + shares);
+        int foodOrBetter = 0;
+        Random dice = new Random(11);
+        for (int i = 0; i < 20000; i++) {
+            Material m = rewards.roll(dice).getType();
+            if (Rewards.kind(m.name(), m.isEdible()) != Rewards.Kind.OTHER || m == Material.BOOK) foodOrBetter++;
+        }
+        expect(foodOrBetter > 20000 * 0.3, "favoured rewards only came up " + foodOrBetter + "/20000 times");
+        notes.add("reward shares % " + shares + ", rolled favoured " + foodOrBetter + "/20000");
         expect(rewards.contains(Material.DIAMOND), "diamonds missing from rewards");
         expect(rewards.contains(Material.PINK_TULIP), "pink tulips missing from rewards");
         Random random = new Random(7);

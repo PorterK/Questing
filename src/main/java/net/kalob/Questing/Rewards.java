@@ -15,18 +15,39 @@ import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 
-/** The surprise rewards: any item in the game, picked at random. */
+/** The surprise rewards: any item in the game, picked at random, with food, tools and resources more likely. */
 final class Rewards {
 
-    /** Creative-only or broken-when-given items that are never handed out. */
-    static final Set<String> NEVER = Set.of(
-            "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK", "COMMAND_BLOCK_MINECART",
-            "STRUCTURE_BLOCK", "STRUCTURE_VOID", "JIGSAW", "BARRIER", "LIGHT", "DEBUG_STICK", "KNOWLEDGE_BOOK",
-            "BEDROCK", "END_PORTAL_FRAME", "REINFORCED_DEEPSLATE", "SPAWNER", "TRIAL_SPAWNER", "VAULT",
-            "TEST_BLOCK", "TEST_INSTANCE_BLOCK", "PETRIFIED_OAK_SLAB", "BUDDING_AMETHYST", "FARMLAND",
-            "WRITTEN_BOOK", "FILLED_MAP", "FROGSPAWN", "AIR", "CAVE_AIR", "VOID_AIR");
-    static final List<String> NEVER_PREFIXES = List.of("LEGACY_", "INFESTED_");
-    static final List<String> NEVER_SUFFIXES = List.of("_SPAWN_EGG");
+    /**
+     * The only items never handed out: air, old pre-1.13 leftovers, and a few that arrive
+     * blank and broken (a written book with no pages, a map of nothing, an empty recipe book).
+     * Everything else is fair game, creative-only items included.
+     */
+    static final Set<String> NEVER = Set.of("AIR", "CAVE_AIR", "VOID_AIR", "WRITTEN_BOOK", "FILLED_MAP", "KNOWLEDGE_BOOK");
+    static final List<String> NEVER_PREFIXES = List.of("LEGACY_");
+
+    /** Reward groups that come up more often than everything else. */
+    enum Kind { FOOD, TOOL, RESOURCE, OTHER }
+
+    static final List<String> TOOL_SUFFIXES = List.of(
+            "_PICKAXE", "_AXE", "_SHOVEL", "_HOE", "_SWORD", "_SPEAR", "_HELMET", "_CHESTPLATE", "_LEGGINGS", "_BOOTS");
+    static final Set<String> TOOLS = Set.of(
+            "BOW", "CROSSBOW", "FISHING_ROD", "SHEARS", "TRIDENT", "MACE", "SHIELD", "FLINT_AND_STEEL",
+            "BRUSH", "SPYGLASS", "ELYTRA", "TURTLE_HELMET", "COMPASS", "RECOVERY_COMPASS", "CLOCK", "LEAD",
+            "CARROT_ON_A_STICK", "WARPED_FUNGUS_ON_A_STICK", "WOLF_ARMOR");
+    static final Set<String> RESOURCES = Set.of(
+            "DIAMOND", "EMERALD", "IRON_INGOT", "GOLD_INGOT", "COPPER_INGOT", "NETHERITE_INGOT", "NETHERITE_SCRAP",
+            "LAPIS_LAZULI", "REDSTONE", "COAL", "CHARCOAL", "AMETHYST_SHARD", "QUARTZ", "RAW_IRON", "RAW_GOLD",
+            "RAW_COPPER", "IRON_NUGGET", "GOLD_NUGGET", "DIAMOND_BLOCK", "EMERALD_BLOCK", "IRON_BLOCK",
+            "GOLD_BLOCK", "COPPER_BLOCK", "LAPIS_BLOCK", "REDSTONE_BLOCK", "COAL_BLOCK", "ANCIENT_DEBRIS");
+
+    static Kind kind(String name, boolean edible) {
+        if (edible) return Kind.FOOD;
+        if (RESOURCES.contains(name)) return Kind.RESOURCE;
+        if (TOOLS.contains(name)) return Kind.TOOL;
+        for (String suffix : TOOL_SUFFIXES) if (name.endsWith(suffix)) return Kind.TOOL;
+        return Kind.OTHER;
+    }
 
     /** Treasures that always come one at a time. */
     static final List<String> PRECIOUS = List.of(
@@ -35,12 +56,14 @@ final class Rewards {
             "CONDUIT", "HEART_OF_THE_SEA", "SNIFFER_EGG");
 
     private List<Material> pool = List.of();
+    /** Running total of weights, for picking: item i is chosen when the dice land below cumulative[i]. */
+    private long[] cumulative = new long[0];
+    private final java.util.Map<Kind, Integer> weights = new java.util.EnumMap<>(Kind.class);
     private int maxAmount = 6;
 
     static boolean allowed(String name, Collection<String> excluded) {
         if (NEVER.contains(name) || excluded.contains(name)) return false;
         for (String prefix : NEVER_PREFIXES) if (name.startsWith(prefix)) return false;
-        for (String suffix : NEVER_SUFFIXES) if (name.endsWith(suffix)) return false;
         return true;
     }
 
@@ -56,7 +79,9 @@ final class Rewards {
         return Math.max(1, configured);
     }
 
-    void rebuild(Collection<String> excluded, int maxAmount) {
+    void rebuild(Collection<String> excluded, int maxAmount, java.util.Map<Kind, Integer> kindWeights) {
+        weights.clear();
+        for (Kind k : Kind.values()) weights.put(k, Math.max(0, kindWeights.getOrDefault(k, 1)));
         Set<String> upper = new java.util.HashSet<>();
         for (String e : excluded) upper.add(e.toUpperCase(Locale.ROOT).trim());
         List<Material> list = new ArrayList<>();
@@ -66,7 +91,26 @@ final class Rewards {
             if (allowed(m.name(), upper)) list.add(m);
         }
         this.pool = List.copyOf(list);
+        this.cumulative = new long[pool.size()];
+        long total = 0;
+        for (int i = 0; i < pool.size(); i++) {
+            total += weightOf(pool.get(i));
+            cumulative[i] = total;
+        }
         this.maxAmount = Math.max(1, maxAmount);
+    }
+
+    int weightOf(Material m) {
+        return weights.getOrDefault(kind(m.name(), m.isEdible()), 1);
+    }
+
+    /** How likely each group is, as a percentage of all rewards. */
+    java.util.Map<Kind, Double> shares() {
+        java.util.Map<Kind, Double> out = new java.util.EnumMap<>(Kind.class);
+        long total = cumulative.length == 0 ? 0 : cumulative[cumulative.length - 1];
+        for (Material m : pool) out.merge(kind(m.name(), m.isEdible()), (double) weightOf(m), Double::sum);
+        if (total > 0) out.replaceAll((k, v) -> Math.round(v * 1000.0 / total) / 10.0);
+        return out;
     }
 
     int size() { return pool.size(); }
@@ -75,8 +119,15 @@ final class Rewards {
 
     /** A random reward. */
     ItemStack roll(Random random) {
-        if (pool.isEmpty()) return new ItemStack(Material.COOKIE, 3);
-        return make(pool.get(random.nextInt(pool.size())), random);
+        long total = cumulative.length == 0 ? 0 : cumulative[cumulative.length - 1];
+        if (total <= 0) return new ItemStack(Material.COOKIE, 3);
+        long dice = (long) (random.nextDouble() * total);
+        int lo = 0, hi = cumulative.length - 1;
+        while (lo < hi) {
+            int mid = (lo + hi) >>> 1;
+            if (cumulative[mid] > dice) hi = mid; else lo = mid + 1;
+        }
+        return make(pool.get(lo), random);
     }
 
     /** Builds a reward of this item, with a random amount and any finishing touches it needs. */

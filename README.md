@@ -40,7 +40,7 @@ Drop it into your server's `plugins/` folder and restart. You need Paper 26.3 ru
 ★ 17 quests done
 ```
 
-While you work on a quest, a small progress note also pops up above your hotbar. You can turn that off in the config.
+The list is on for everyone until they type `/quests off`, so new players see straight away that quests are a thing. While you work on a quest, a small progress note also pops up above your hotbar. You can turn that off in the config.
 
 ## Quests
 
@@ -58,9 +58,20 @@ Blocks you placed yourself don't count when you break them, so you can't farm a 
 
 ## Rewards
 
-Every finished quest gives one random item from roughly the whole game, plus a little bit of experience. Most items come as a small pile of 1 to 6. Tools, armour and treasures (diamonds, netherite, elytra and so on) come one at a time. Potions and tipped arrows get a random real effect, and enchanted books get a random enchantment.
+Every finished quest gives one random item from the whole game, plus a little bit of experience. **Creative-only items are included**, so command blocks, spawn eggs, barriers, bedrock and the like can all turn up. Only air and a few items that arrive blank and broken (empty written books and maps) are left out.
 
-Creative-only things are never given out: command blocks, barriers, spawn eggs, bedrock, structure blocks and the like. You can leave out more items with `rewards.excluded-items` in the config.
+Some things come up more often than others:
+
+| Kind | Roughly how often |
+|---|---|
+| Food | about 1 in 5 rewards |
+| Tools, weapons and armour | about 1 in 5 |
+| Resources (diamonds, iron, gold, emeralds, copper, coal, redstone...) | about 1 in 10 |
+| Everything else (blocks, decorations, spawn eggs, command blocks...) | the rest |
+
+You can change these chances under `rewards.chances` in the config, and leave out any items you don't want with `rewards.excluded-items`.
+
+Most items come as a small pile of 1 to 6. Tools, armour and treasures (diamonds, netherite, elytra and so on) come one at a time. Potions and tipped arrows get a random real effect, and enchanted books get a random enchantment.
 
 Every 25th quest a player finishes gets a little announcement to the whole server.
 
@@ -74,4 +85,4 @@ Every 25th quest a player finishes gets a little announcement to the whole serve
 ./gradlew build    # needs JDK 25 → build/libs/Questing-<version>.jar
 ```
 
-GitHub Actions builds every push and runs a self-test on a live Paper 26.3 server. The test checks that every quest's blocks and mobs exist, rolls thousands of rewards, plays through quests, draws the sidebar and saves and loads data. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.
+GitHub Actions builds every push and runs a self-test on a live Paper 26.3 server. The test checks that every quest's blocks and mobs exist, rolls thousands of rewards and checks the chances, plays through quests, draws the sidebar and saves and loads data. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.

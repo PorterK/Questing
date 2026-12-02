@@ -7,14 +7,23 @@ rewards:
   max-amount: 6
   # A sprinkle of experience with every finished quest (0 turns it off).
   bonus-xp: 5
-  # Items that should never be given out, on top of the creative-only blocks
-  # (command blocks, barriers, spawn eggs...) that are always left out.
-  # Example: [DRAGON_EGG, ELYTRA]
+  # How likely each kind of reward is, compared with an ordinary item (1).
+  # 10 means each food item is 10 times as likely as, say, a block of pink wool.
+  # With these numbers, roughly 1 in 5 rewards is food, 1 in 5 is a tool or armour,
+  # 1 in 10 is a resource (diamonds, iron, gold...) and the rest is anything else.
+  chances:
+    food: 10
+    tools: 8
+    resources: 20
+    everything-else: 1
+  # Every item in the game can be a reward, creative-only ones included
+  # (command blocks, spawn eggs, barriers, bedrock...). List any you'd rather
+  # leave out here. Example: [BARRIER, BEDROCK]
   excluded-items: []
 
-# Show the quest list on the side of the screen for brand new players,
-# without them typing /quests on first.
-show-on-screen-by-default: false
+# Show the quest list on the side of the screen for everyone until they
+# type /quests off, so new players see that quests are a thing.
+show-on-screen-by-default: true
 
 # Pop up a small progress note above the hotbar while you work on a quest.
 progress-messages: true
