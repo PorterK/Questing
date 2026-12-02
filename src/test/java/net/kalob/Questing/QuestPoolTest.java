@@ -31,12 +31,6 @@ class QuestPoolTest {
             assertTrue(t.describe(1).length() <= 26, t.id() + " too long for the sidebar: " + t.describe(1));
             assertTrue(t.describe(t.max()).length() <= 26, t.id() + " too long for the sidebar: " + t.describe(t.max()));
         }
-        for (QuestTemplate t : pool.templates()) {
-            assertTrue(t.label().length() <= 15, t.id() + " sidebar name too long: " + t.label());
-            assertFalse(t.label().contains("{n}"), t.id());
-        }
-        assertEquals("Chop logs", pool.get("chop_logs").label());
-        assertEquals("Go fishing", pool.get("fishing").label());
         assertEquals("Chop 12 logs", pool.get("chop_logs").describe(12));
         assertEquals("Chop a log", pool.get("chop_logs").describe(1));
         assertEquals("Take a 150-block stroll", pool.get("stroll").describe(150));

@@ -19,7 +19,8 @@ import java.util.UUID;
 final class Hud {
 
     static final String OBJECTIVE = "questing";
-    static final String TITLE = "<color:" + Text.PINK + "><bold>✿ Quests</bold></color>";
+    static final String TITLE = "<color:" + Text.PINK + "><bold>✿ Quests ✿</bold></color>";
+    private static final int BAR = 8;
 
     private final Map<UUID, Scoreboard> boards = new HashMap<>();
 
@@ -68,10 +69,6 @@ final class Hud {
         Objective objective = board.getObjective(OBJECTIVE);
         if (objective == null) return;
         List<String> lines = lines(quests);
-        for (String entry : board.getEntries()) {
-            int index = entry.startsWith("line") ? parse(entry.substring(4)) : -1;
-            if (index < 0 || index >= lines.size()) board.resetScores(entry);
-        }
         for (int i = 0; i < lines.size(); i++) {
             Score score = objective.getScore("line" + i);
             score.setScore(lines.size() - i);
@@ -79,15 +76,7 @@ final class Hud {
         }
     }
 
-    private static int parse(String s) {
-        try {
-            return Integer.parseInt(s);
-        } catch (NumberFormatException e) {
-            return -1;
-        }
-    }
-
-    /** The sidebar lines (MiniMessage), top to bottom: one short line per quest, then the total. */
+    /** The sidebar lines (MiniMessage), top to bottom. */
     static List<String> lines(PlayerQuests quests) {
         List<String> lines = new ArrayList<>();
         for (int i = 0; i < PlayerQuests.SLOTS; i++) {
@@ -95,13 +84,16 @@ final class Hud {
             Quest quest = quests.slot(i);
             if (quest == null) {
                 lines.add("<gray>…</gray>");
+                lines.add(" ");
                 continue;
             }
-            lines.add("<color:" + color + ">" + quest.template().icon() + "</color> <white>"
-                    + Text.esc(quest.template().label()) + "</white> <color:" + color + ">"
-                    + quest.progress() + "/" + quest.goal() + "</color>");
+            lines.add("<color:" + color + ">" + quest.template().icon() + "</color> <white>" + Text.esc(quest.text()) + "</white>");
+            lines.add("  " + Text.bar(quest.progress(), quest.goal(), BAR, color)
+                    + " <gray>" + quest.progress() + "/" + quest.goal() + "</gray>");
         }
-        lines.add("<color:" + Text.BUTTER + ">★</color> <gray>" + quests.completed() + " done</gray>");
+        lines.add("");
+        lines.add("<color:" + Text.BUTTER + ">★</color> <gray>" + quests.completed() + " quest"
+                + (quests.completed() == 1 ? "" : "s") + " done</gray>");
         return lines;
     }
 }

@@ -15,12 +15,8 @@ class HudTest {
         p.fill(QuestPool.standard(), new Random(2));
         p.setCompleted(1);
         var lines = Hud.lines(p);
-        assertEquals(4, lines.size());
-        assertTrue(lines.getLast().contains("1 done"));
-        for (int i = 0; i < 3; i++) {
-            String plain = Text.plain(Text.mm(lines.get(i)));
-            assertTrue(plain.length() <= 23, "sidebar line too wide: " + plain);
-        }
+        assertEquals(8, lines.size());
+        assertTrue(lines.getLast().contains("1 quest done"));
         for (String line : lines) assertDoesNotThrow(() -> Text.mm(line));
     }
 

@@ -103,18 +103,18 @@ final class QuestPool {
         List<QuestTemplate> all = new ArrayList<>();
 
         // Fishing
-        all.add(q("fishing", FISH, "≈", "Reel in a catch fishing", "Reel in {n} catches fishing", 3, 6).label("Go fishing").build());
+        all.add(q("fishing", FISH, "≈", "Reel in a catch fishing", "Reel in {n} catches fishing", 3, 6).build());
 
         // Farming
         all.add(q("harvest_wheat", HARVEST, "☘", "Harvest {n} wheat", "Harvest {n} wheat", 8, 20).names("WHEAT").build());
         all.add(q("harvest_carrots", HARVEST, "☘", "Harvest a carrot", "Harvest {n} carrots", 8, 16).names("CARROTS").build());
-        all.add(q("harvest_potatoes", HARVEST, "☘", "Harvest a potato", "Harvest {n} potatoes", 8, 16).names("POTATOES").label("Dig potatoes").build());
-        all.add(q("harvest_beetroots", HARVEST, "☘", "Harvest a beetroot", "Harvest {n} beetroots", 6, 12).names("BEETROOTS").label("Pick beetroots").build());
+        all.add(q("harvest_potatoes", HARVEST, "☘", "Harvest a potato", "Harvest {n} potatoes", 8, 16).names("POTATOES").build());
+        all.add(q("harvest_beetroots", HARVEST, "☘", "Harvest a beetroot", "Harvest {n} beetroots", 6, 12).names("BEETROOTS").build());
         all.add(q("harvest_crops", HARVEST, "☘", "Harvest a crop", "Harvest {n} crops", 12, 24)
                 .names("WHEAT", "CARROTS", "POTATOES", "BEETROOTS", "NETHER_WART", "COCOA", "SWEET_BERRY_BUSH",
                         "CAVE_VINES", "CAVE_VINES_PLANT", "PITCHER_CROP").build());
         all.add(q("pick_berries", HARVEST, "♥", "Pick a bunch of berries", "Pick {n} bunches of berries", 3, 6)
-                .names("SWEET_BERRY_BUSH", "CAVE_VINES", "CAVE_VINES_PLANT").label("Pick berries").build());
+                .names("SWEET_BERRY_BUSH", "CAVE_VINES", "CAVE_VINES_PLANT").build());
 
         // Gathering
         all.add(q("pick_pumpkins", BREAK, "☘", "Pick a pumpkin", "Pick {n} pumpkins", 2, 5).names("PUMPKIN").build());
@@ -131,8 +131,8 @@ final class QuestPool {
         all.add(q("mine_stone", BREAK, "⛏", "Mine a stone", "Mine {n} stone", 24, 48)
                 .names("STONE", "COBBLESTONE", "DEEPSLATE", "COBBLED_DEEPSLATE", "ANDESITE", "DIORITE", "GRANITE", "TUFF").build());
         all.add(q("dig_dirt", BREAK, "⛏", "Dig a dirt block", "Dig {n} dirt", 16, 32)
-                .names("DIRT", "GRASS_BLOCK", "COARSE_DIRT", "ROOTED_DIRT", "PODZOL", "MYCELIUM", "MUD").label("Dig dirt").build());
-        all.add(q("dig_sand", BREAK, "⛏", "Dig a sand block", "Dig {n} sand", 12, 24).names("SAND", "RED_SAND").label("Dig sand").build());
+                .names("DIRT", "GRASS_BLOCK", "COARSE_DIRT", "ROOTED_DIRT", "PODZOL", "MYCELIUM", "MUD").build());
+        all.add(q("dig_sand", BREAK, "⛏", "Dig a sand block", "Dig {n} sand", 12, 24).names("SAND", "RED_SAND").build());
 
         // Planting and building
         all.add(q("plant_saplings", PLACE, "❀", "Plant a sapling", "Plant {n} saplings", 3, 6)
@@ -141,13 +141,13 @@ final class QuestPool {
                 .names("WHEAT", "CARROTS", "POTATOES", "BEETROOTS", "MELON_STEM", "PUMPKIN_STEM", "TORCHFLOWER_CROP",
                         "PITCHER_CROP", "NETHER_WART").build());
         all.add(q("plant_flowers", PLACE, "✿", "Plant a flower", "Plant {n} flowers", 3, 8).names(FLOWERS).build());
-        all.add(q("build", PLACE, "▦", "Place a block building", "Place {n} blocks building", 32, 64).label("Place blocks").build());
+        all.add(q("build", PLACE, "▦", "Place a block building", "Place {n} blocks building", 32, 64).build());
 
         // Adventuring
         all.add(q("defeat_zombies", KILL, "⚔", "Defeat a zombie", "Defeat {n} zombies", 3, 6)
                 .names("ZOMBIE", "HUSK", "DROWNED", "ZOMBIE_VILLAGER").build());
         all.add(q("defeat_skeletons", KILL, "⚔", "Defeat a skeleton", "Defeat {n} skeletons", 3, 6)
-                .names("SKELETON", "STRAY", "BOGGED").label("Beat skeletons").build());
+                .names("SKELETON", "STRAY", "BOGGED").build());
         all.add(q("defeat_spiders", KILL, "⚔", "Defeat a spider", "Defeat {n} spiders", 2, 5)
                 .names("SPIDER", "CAVE_SPIDER").build());
         all.add(q("defeat_creepers", KILL, "⚔", "Defeat a creeper", "Defeat {n} creepers", 2, 4).names("CREEPER").build());
@@ -160,23 +160,23 @@ final class QuestPool {
         all.add(q("breed_chickens", BREED, "♥", "Breed a chicken", "Breed {n} chickens", 2, 3).names("CHICKEN").build());
         all.add(q("breed_pigs", BREED, "♥", "Breed a pig", "Breed {n} pigs", 2, 3).names("PIG").build());
         all.add(q("shear_sheep", SHEAR, "✂", "Shear a sheep", "Shear {n} sheep", 2, 5).names("SHEEP").build());
-        all.add(q("tame_friend", TAME, "♥", "Tame a new friend", "Tame {n} new friends", 1, 1).label("Tame a friend").build());
+        all.add(q("tame_friend", TAME, "♥", "Tame a new friend", "Tame {n} new friends", 1, 1).build());
 
         // Cooking and crafting
-        all.add(q("eat_snacks", EAT, "♨", "Eat a tasty snack", "Eat {n} tasty snacks", 3, 6).extra(EDIBLE).label("Eat snacks").build());
-        all.add(q("cook_food", COOK, "♨", "Cook a meal", "Cook {n} meals", 4, 10).extra(EDIBLE).label("Cook meals").build());
-        all.add(q("smelt_iron", COOK, "♨", "Smelt an iron ingot", "Smelt {n} iron ingots", 4, 10).names("IRON_INGOT").label("Smelt iron").build());
+        all.add(q("eat_snacks", EAT, "♨", "Eat a tasty snack", "Eat {n} tasty snacks", 3, 6).extra(EDIBLE).build());
+        all.add(q("cook_food", COOK, "♨", "Cook a meal", "Cook {n} meals", 4, 10).extra(EDIBLE).build());
+        all.add(q("smelt_iron", COOK, "♨", "Smelt an iron ingot", "Smelt {n} iron ingots", 4, 10).names("IRON_INGOT").build());
         all.add(q("smelt_glass", COOK, "♨", "Smelt a glass block", "Smelt {n} glass", 8, 16).names("GLASS").build());
-        all.add(q("craft_things", CRAFT, "⚙", "Craft something", "Craft {n} things", 5, 12).label("Craft things").build());
-        all.add(q("bake_bread", CRAFT, "⚙", "Bake a loaf of bread", "Bake {n} loaves of bread", 3, 6).names("BREAD").label("Bake bread").build());
-        all.add(q("bake_cake", CRAFT, "⚙", "Bake a cake", "Bake {n} cakes", 1, 1).names("CAKE").label("Bake a cake").build());
+        all.add(q("craft_things", CRAFT, "⚙", "Craft something", "Craft {n} things", 5, 12).build());
+        all.add(q("bake_bread", CRAFT, "⚙", "Bake a loaf of bread", "Bake {n} loaves of bread", 3, 6).names("BREAD").build());
+        all.add(q("bake_cake", CRAFT, "⚙", "Bake a cake", "Bake {n} cakes", 1, 1).names("CAKE").build());
         all.add(q("bake_cookies", CRAFT, "⚙", "Bake a cookie", "Bake {n} cookies", 8, 16).names("COOKIE").build());
         all.add(q("craft_torches", CRAFT, "⚙", "Craft a torch", "Craft {n} torches", 8, 16).names("TORCH").build());
 
         // Out and about
-        all.add(q("trade", TRADE, "⚖", "Make a villager trade", "Make {n} villager trades", 2, 5).label("Villager trades").build());
-        all.add(q("stroll", WALK, "☀", "Take a {n}-block stroll", "Take a {n}-block stroll", 150, 400).label("Take a stroll").build());
-        all.add(q("nap", SLEEP, "☾", "Snuggle up in bed", "Snuggle up in bed {n} times", 1, 1).label("Snuggle in bed").build());
+        all.add(q("trade", TRADE, "⚖", "Make a villager trade", "Make {n} villager trades", 2, 5).build());
+        all.add(q("stroll", WALK, "☀", "Take a {n}-block stroll", "Take a {n}-block stroll", 150, 400).build());
+        all.add(q("nap", SLEEP, "☾", "Snuggle up in bed", "Snuggle up in bed {n} times", 1, 1).build());
 
         return new QuestPool(all);
     }
@@ -192,7 +192,6 @@ final class QuestPool {
         private final Set<String> names = new LinkedHashSet<>();
         private final List<String> suffixes = new ArrayList<>();
         private Predicate<String> extra;
-        private String label;
 
         Builder(String id, Trigger trigger, String icon, String one, String many, int min, int max) {
             if (min < 1 || max < min) throw new IllegalArgumentException(id + ": bad goal range");
@@ -206,12 +205,8 @@ final class QuestPool {
 
         Builder extra(Predicate<String> p) { extra = p; return this; }
 
-        /** Short name for the sidebar, e.g. "Chop logs". Worked out from the text unless given. */
-        Builder label(String l) { label = l; return this; }
-
         QuestTemplate build() {
-            String shortName = label != null ? label : many.replace("{n} ", "").trim();
-            return new QuestTemplate(id, trigger, icon, one, many, min, max, Set.copyOf(names), List.copyOf(suffixes), extra, shortName);
+            return new QuestTemplate(id, trigger, icon, one, many, min, max, Set.copyOf(names), List.copyOf(suffixes), extra);
         }
     }
 }
