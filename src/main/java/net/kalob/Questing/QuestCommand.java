@@ -9,10 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** /quests [on|off|refresh|leaderboard|help|reload] */
+/** /quests [on|off|swap <1-3>|refresh|leaderboard|help|reload] */
 final class QuestCommand implements TabExecutor {
 
-    private static final List<String> SUBCOMMANDS = List.of("on", "off", "refresh", "leaderboard", "help");
+    private static final List<String> SUBCOMMANDS = List.of("on", "off", "swap", "refresh", "leaderboard", "help");
 
     private final QuestingPlugin plugin;
 
@@ -62,6 +62,7 @@ final class QuestCommand implements TabExecutor {
                         plugin.hud().hide(player);
                         plugin.tell(player, "<gray>Quests hidden. They still count while you play! <white>/quests on</white> brings them back.");
                     }
+                    case "swap", "skip" -> swap(player, quests, args);
                     case "refresh", "new", "reroll" -> {
                         quests.refreshAll(plugin.pool(), plugin.random());
                         plugin.data().markDirty();
@@ -77,6 +78,32 @@ final class QuestCommand implements TabExecutor {
         return true;
     }
 
+    /** Swaps one quest for a new one: /quests swap 2 (or by clicking it in /quests). */
+    private void swap(Player player, PlayerQuests quests, String[] args) {
+        int slot = -1;
+        if (args.length >= 2) {
+            try {
+                slot = Integer.parseInt(args[1]) - 1;
+            } catch (NumberFormatException ignored) {
+                // handled below
+            }
+        }
+        if (slot < 0 || slot >= PlayerQuests.SLOTS) {
+            plugin.tell(player, "<gray>Which one? <white>/quests swap 1</white>, <white>2</white> or <white>3</white>, or click a quest in <white>/quests</white>.");
+            return;
+        }
+        Quest old = quests.slot(slot);
+        quests.replace(slot, plugin.pool(), plugin.random());
+        plugin.data().markDirty();
+        plugin.hud().refresh(player, quests);
+        QuestingPlugin.sound(player, "item.book.page_turn", 1f, 1.3f);
+        Quest fresh = quests.slot(slot);
+        String color = Text.SLOT_COLORS[slot % Text.SLOT_COLORS.length];
+        plugin.tell(player, "<gray>Swapped" + (old == null ? "" : " <white>" + Text.esc(old.text()) + "</white>")
+                + " for</gray> <color:" + color + ">" + fresh.template().icon() + "</color> <white>" + Text.esc(fresh.text()) + "</white>"
+                + " <click:run_command:'/quests'><hover:show_text:'See all your quests'><dark_gray>[back to list]</dark_gray></hover></click>");
+    }
+
     private void list(Player player, PlayerQuests quests) {
         StringBuilder out = new StringBuilder();
         out.append("<color:").append(Text.PINK).append("><bold>✿ Your Quests ✿</bold></color>");
@@ -84,19 +111,24 @@ final class QuestCommand implements TabExecutor {
             Quest quest = quests.slot(i);
             if (quest == null) continue;
             String color = Text.SLOT_COLORS[i % Text.SLOT_COLORS.length];
-            out.append("\n <color:").append(color).append('>').append(quest.template().icon()).append("</color> <white>")
+            String hover = "Click to swap this quest for a new one"
+                    + (quest.progress() > 0 ? "<newline><red>You'll lose the " + quest.progress() + "/" + quest.goal() + " progress on it</red>" : "");
+            out.append("\n <click:run_command:'/quests swap ").append(i + 1).append("'><hover:show_text:\"")
+                    .append(hover).append("\"><dark_gray>").append(i + 1).append(".</dark_gray> <color:")
+                    .append(color).append('>').append(quest.template().icon()).append("</color> <white>")
                     .append(Text.esc(quest.text())).append("</white> ")
                     .append(Text.bar(quest.progress(), quest.goal(), 8, color))
-                    .append(" <gray>").append(quest.progress()).append('/').append(quest.goal()).append("</gray>");
+                    .append(" <gray>").append(quest.progress()).append('/').append(quest.goal()).append("</gray> <color:")
+                    .append(Text.PEACH).append(">⟳</color></hover></click>");
         }
         out.append("\n <color:").append(Text.BUTTER).append(">★</color> <gray>")
-                .append(quests.completed()).append(" finished so far</gray>");
+                .append(quests.completed()).append(" finished so far</gray> <dark_gray>· click a quest to swap it</dark_gray>");
         String toggle = quests.hud()
                 ? "<click:run_command:'/quests off'><hover:show_text:'Hide the sidebar'><color:" + Text.LAVENDER + ">[Hide from screen]</color></hover></click>"
                 : "<click:run_command:'/quests on'><hover:show_text:'Show your quests on the side of the screen'><color:" + Text.MINT + ">[Show on screen]</color></hover></click>";
         out.append("\n ").append(toggle)
                 .append(" <click:run_command:'/quests refresh'><hover:show_text:'Swap all three for new quests'><color:")
-                .append(Text.PEACH).append(">[New quests]</color></hover></click>")
+                .append(Text.PEACH).append(">[Swap all 3]</color></hover></click>")
                 .append(" <click:run_command:'/quests leaderboard'><hover:show_text:'Who has done the most quests?'><color:")
                 .append(Text.BUTTER).append(">[Leaderboard]</color></hover></click>");
         player.sendMessage(Text.mm(out.toString()));
@@ -142,12 +174,14 @@ final class QuestCommand implements TabExecutor {
                 + "\n " + c + "/quests</color> <gray>— see your quests</gray>"
                 + "\n " + c + "/quests on</color> <gray>— show them on the side of your screen</gray>"
                 + "\n " + c + "/quests off</color> <gray>— hide them (they still count)</gray>"
+                + "\n " + c + "/quests swap \\<1-3></color> <gray>— swap just one quest (or click it in /quests)</gray>"
                 + "\n " + c + "/quests refresh</color> <gray>— swap all three for new quests</gray>"
                 + "\n " + c + "/quests leaderboard</color> <gray>— who has finished the most</gray>"));
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 2 && args[0].equalsIgnoreCase("swap")) return List.of("1", "2", "3");
         if (args.length != 1) return List.of();
         List<String> options = new ArrayList<>(SUBCOMMANDS);
         if (sender.hasPermission("questing.admin")) options.add("reload");

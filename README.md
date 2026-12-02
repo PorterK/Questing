@@ -14,9 +14,10 @@ Drop it into your server's `plugins/` folder and restart. You need Paper 26.3 ru
 
 | Command | What it does |
 |---|---|
-| `/quests` | Shows your three quests in chat, with clickable buttons |
+| `/quests` | Shows your three quests in chat. Click one to swap it for a new quest |
 | `/quests on` | Shows your quests in a little list on the side of the screen |
 | `/quests off` | Hides the list. Your quests still count while it's hidden |
+| `/quests swap <1-3>` | Swaps just one quest for a new one. You can also click a quest in `/quests` |
 | `/quests refresh` | Swaps all three of your quests for new ones. It only affects you |
 | `/quests leaderboard` | Shows who has finished the most quests |
 | `/quests help` | Shows the commands |
