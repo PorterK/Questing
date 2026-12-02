@@ -64,10 +64,10 @@ Some things come up more often than others:
 
 | Kind | Roughly how often |
 |---|---|
-| Food | about 1 in 5 rewards |
-| Tools, weapons and armour | about 1 in 5 |
-| Resources (diamonds, iron, gold, emeralds, copper, coal, redstone...) | about 1 in 10 |
-| Everything else (blocks, decorations, spawn eggs, command blocks...) | the rest |
+| Food | about 13% |
+| Tools, weapons and armour | about 23% |
+| Resources (diamonds, iron, gold, emeralds, copper, coal, redstone...) | about 17% |
+| Everything else (blocks, decorations, spawn eggs, command blocks...) | about 48% |
 
 You can change these chances under `rewards.chances` in the config, and leave out any items you don't want with `rewards.excluded-items`.
 

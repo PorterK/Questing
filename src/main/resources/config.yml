@@ -9,8 +9,9 @@ rewards:
   bonus-xp: 5
   # How likely each kind of reward is, compared with an ordinary item (1).
   # 10 means each food item is 10 times as likely as, say, a block of pink wool.
-  # With these numbers, roughly 1 in 5 rewards is food, 1 in 5 is a tool or armour,
-  # 1 in 10 is a resource (diamonds, iron, gold...) and the rest is anything else.
+  # With these numbers, about 13% of rewards are food, 23% tools or armour,
+  # 17% resources (diamonds, iron, gold...) and 48% anything else.
+  # The server log shows the exact split when it starts.
   chances:
     food: 10
     tools: 8
