@@ -27,19 +27,17 @@ Drop it into your server's `plugins/` folder and restart. You need Paper 26.3 ru
 
 ## The on-screen list
 
-`/quests on` adds a small sidebar on the right of your screen:
+`/quests on` adds a small list on the right of your screen. Minecraft always puts this list on the right side, halfway down:
 
 ```
-   ✿ Quests ✿
-⚒ Chop 12 logs
-  ■■■□□□□□ 4/12
-≈ Reel in 4 catches fishing
-  ■■■■□□□□ 2/4
-♨ Bake a cake
-  □□□□□□□□ 0/1
-
-★ 17 quests done
+   ✿ Quests
+⚒ Chop logs 4/12
+≈ Go fishing 2/4
+⚙ Bake a cake 0/1
+★ 17 done
 ```
+
+`/quests` shows the full details in chat, with progress bars.
 
 The list is on for everyone until they type `/quests off`, so new players see straight away that quests are a thing. While you work on a quest, a small progress note also pops up above your hotbar. You can turn that off in the config.
 

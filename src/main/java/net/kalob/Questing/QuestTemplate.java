@@ -10,7 +10,7 @@ import java.util.function.Predicate;
  * are empty and there's no {@code extra} rule, anything of that trigger counts.
  */
 record QuestTemplate(String id, Trigger trigger, String icon, String one, String many, int min, int max,
-                     Set<String> names, List<String> suffixes, Predicate<String> extra) {
+                     Set<String> names, List<String> suffixes, Predicate<String> extra, String label) {
 
     boolean countsAnything() {
         return names.isEmpty() && suffixes.isEmpty() && extra == null;
