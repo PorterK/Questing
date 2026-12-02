@@ -1,0 +1,21 @@
+name: Questing
+version: '${version}'
+main: net.kalob.Questing.QuestingPlugin
+api-version: '26.3'
+description: Cozy never-ending quests. Finish one, get a random surprise item, and a new quest takes its place.
+author: PorterK
+website: https://github.com/PorterK/Questing
+
+commands:
+  quests:
+    description: See and manage your quests
+    usage: /<command> [on|off|refresh|leaderboard|help]
+    aliases: [quest, duties]
+
+permissions:
+  questing.use:
+    description: Do quests and earn rewards
+    default: true
+  questing.admin:
+    description: Reload the config
+    default: op

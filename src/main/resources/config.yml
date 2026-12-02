@@ -1,0 +1,31 @@
+# Questing: cozy never-ending quests with random surprise rewards.
+# After changing anything here, run /quests reload (or restart the server).
+
+rewards:
+  # Most rewards come as a little pile of 1 up to this many.
+  # Tools, armour and treasures (diamond, netherite, elytra...) always come as 1.
+  max-amount: 6
+  # A sprinkle of experience with every finished quest (0 turns it off).
+  bonus-xp: 5
+  # Items that should never be given out, on top of the creative-only blocks
+  # (command blocks, barriers, spawn eggs...) that are always left out.
+  # Example: [DRAGON_EGG, ELYTRA]
+  excluded-items: []
+
+# Show the quest list on the side of the screen for brand new players,
+# without them typing /quests on first.
+show-on-screen-by-default: false
+
+# Pop up a small progress note above the hotbar while you work on a quest.
+progress-messages: true
+
+# Count quest progress in creative mode. Off by default so creative building
+# can't be used to farm free items.
+count-in-creative: false
+
+# Tell the whole server when someone reaches a multiple of this many finished
+# quests, e.g. their 25th, 50th, 75th... (0 turns it off).
+announce-every: 25
+
+# Worlds where quests don't count. Example: [creative_world]
+disabled-worlds: []
