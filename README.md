@@ -44,7 +44,7 @@ While you work on a quest, a small progress note also pops up above your hotbar.
 
 ## Quests
 
-Each player gets their own random quests, so no two players have the same set. Your three quests are always different kinds of activity. There are 44 kinds of quest:
+Each player gets their own random quests, so no two players have the same set. Your three quests are always different kinds of activity. There are 45 kinds of quest:
 
 - **Fishing:** reel in catches. These count anything you fish up, so they work with FishEverything too.
 - **Farming:** harvest wheat, carrots, potatoes, beetroots or any crop, and pick berries
