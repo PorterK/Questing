@@ -1,6 +1,6 @@
 # Questing
 
-A cozy Paper plugin for **Minecraft 26.3**: never-ending little quests, like Dreamlight Duties.
+A cozy Paper plugin for **Minecraft 26.4.1**: never-ending little quests, like Dreamlight Duties.
 
 Everyone always has **three quests**, such as *Chop 12 logs*, *Reel in 4 catches fishing* or *Bake a cake*. Finish one and you get a **random surprise item**, which can be almost anything in the game, from a pink tulip to a diamond. A new quest pops up in its place straight away. There are no cooldowns and no limits, so you can play at your own pace.
 
@@ -8,7 +8,7 @@ Everyone always has **three quests**, such as *Chop 12 logs*, *Reel in 4 catches
 
 **[⬇ Questing.jar (latest build)](https://github.com/PorterK/Questing/releases/download/latest/Questing.jar)**
 
-Drop it into your server's `plugins/` folder and restart. You need Paper 26.3 running on Java 25.
+Drop it into your server's `plugins/` folder and restart. You need Paper 26.4.1 running on Java 25.
 
 ## Commands
 
@@ -86,4 +86,4 @@ Every 25th quest a player finishes gets a little announcement to the whole serve
 ./gradlew build    # needs JDK 25 → build/libs/Questing-<version>.jar
 ```
 
-GitHub Actions builds every push and runs a self-test on a live Paper 26.3 server. The test checks that every quest's blocks and mobs exist, rolls thousands of rewards and checks the chances, plays through quests, draws the sidebar and saves and loads data. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.
+GitHub Actions builds every push and runs a self-test on a live Paper 26.4.1 server. The test checks that every quest's blocks and mobs exist, rolls thousands of rewards and checks the chances, plays through quests, draws the sidebar and saves and loads data. Pushes to `main` update the **latest** release. Pushing a tag like `v1.0.1` creates a versioned release.
